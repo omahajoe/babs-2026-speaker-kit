@@ -92,6 +92,57 @@ header.top p { color:var(--lgray); font-size:14.5px; max-width:560px; margin:0 a
   text-transform:uppercase; letter-spacing:0.5px;
 }
 .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+.btn-pdf { width:100%; margin-top:14px; }
+
+/* ===== Full-kit PDF (print) document ===== */
+#printDoc { display:none; }
+@media print {
+  @page { size: A4; margin: 0; }
+  html, body { background:#F5F4F0 !important; }
+  body > .wrap, .toast { display:none !important; }
+  #printDoc { display:block !important; }
+  * { -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; }
+}
+#printDoc { font-family:'Inter',sans-serif; color:#0A0A0A; line-height:1.6; background:#F5F4F0; }
+#printDoc .pk-wrap { max-width:880px; margin:0 auto; background:#fff; }
+#printDoc .pk-hero { background:#0A0A0A; padding:56px 48px 48px; text-align:center; }
+#printDoc .pk-kicker { display:inline-flex; align-items:center; gap:12px; color:var(--red); font-weight:700; font-size:11px; letter-spacing:4px; text-transform:uppercase; margin-bottom:16px; }
+#printDoc .pk-kicker .ln { width:32px; height:2px; background:var(--red); display:inline-block; }
+#printDoc .pk-hero h1 { font-family:'Oswald',sans-serif; font-weight:700; text-transform:uppercase; color:#fff; font-size:40px; letter-spacing:-1px; line-height:1.05; margin:0 0 14px; }
+#printDoc .pk-hero h1 .accent { color:var(--red); }
+#printDoc .pk-hero p { color:rgba(255,255,255,0.7); font-weight:300; font-size:14px; max-width:520px; margin:0 auto; }
+#printDoc .pk-hero .meta { margin-top:16px; color:rgba(255,255,255,0.45); font-size:11px; letter-spacing:2px; text-transform:uppercase; }
+#printDoc .pk-preparedfor { margin-top:22px; display:inline-flex; align-items:center; gap:14px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:10px; padding:12px 18px; text-align:left; }
+#printDoc .pk-preparedfor img { width:52px; height:52px; border-radius:50%; object-fit:cover; border:2px solid var(--red); display:block; }
+#printDoc .pk-preparedfor .lbl { color:var(--red); font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; }
+#printDoc .pk-preparedfor .nm { color:#fff; font-family:'Oswald',sans-serif; font-size:20px; text-transform:uppercase; line-height:1.1; }
+#printDoc .pk-preparedfor .rl { color:rgba(255,255,255,0.6); font-size:12px; }
+#printDoc .pk-section { padding:40px 48px; border-bottom:1px solid rgba(0,0,0,0.09); }
+#printDoc .pk-section:last-child { border-bottom:none; }
+#printDoc .pk-section h2 { font-family:'Oswald',sans-serif; font-weight:600; text-transform:uppercase; font-size:22px; letter-spacing:-0.3px; color:#0A0A0A; margin:0 0 4px; }
+#printDoc .pk-section h2 .accent { color:var(--red); }
+#printDoc .pk-sub { color:#5A5A5A; font-size:13px; margin-bottom:20px; max-width:640px; }
+#printDoc .pk-steps { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+#printDoc .pk-step { background:#F7F6F2; border:1px solid rgba(0,0,0,0.06); border-radius:8px; padding:18px; }
+#printDoc .pk-step .num { font-family:'Oswald',sans-serif; font-weight:700; color:var(--red); font-size:24px; margin-bottom:6px; }
+#printDoc .pk-step h3 { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; margin:0 0 5px; }
+#printDoc .pk-step p { font-size:12.5px; color:#5A5A5A; margin:0; }
+#printDoc .pk-graphics { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+#printDoc .pk-graphic { text-align:center; page-break-inside:avoid; }
+#printDoc .pk-graphic img { width:100%; border-radius:10px; box-shadow:0 6px 22px rgba(0,0,0,0.16); display:block; }
+#printDoc .pk-graphic .cap { font-size:11px; color:#5A5A5A; text-transform:uppercase; letter-spacing:1px; margin-top:8px; font-weight:700; }
+#printDoc .pk-copy { background:#F7F6F2; border:1px solid rgba(0,0,0,0.07); border-left:3px solid var(--red); border-radius:8px; padding:16px 18px; margin-bottom:14px; page-break-inside:avoid; }
+#printDoc .pk-copy h3 { font-family:'Oswald',sans-serif; font-size:14px; text-transform:uppercase; color:var(--red); margin:0 0 8px; }
+#printDoc .pk-copy pre { font-family:'Inter',sans-serif; font-size:12.5px; color:#1a1a1a; line-height:1.55; white-space:pre-wrap; word-wrap:break-word; margin:0; }
+#printDoc .pk-ess { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+#printDoc .pk-ess .cell { background:#F7F6F2; border:1px solid rgba(0,0,0,0.07); border-radius:8px; padding:14px 16px; }
+#printDoc .pk-ess .k { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:var(--red); margin-bottom:4px; }
+#printDoc .pk-ess .v { font-size:15px; font-weight:700; color:#0A0A0A; }
+#printDoc .pk-ess .n { font-size:11px; color:#7a7a7a; margin-top:3px; }
+#printDoc .pk-footer { background:#0A0A0A; text-align:center; padding:40px 48px; }
+#printDoc .pk-footer .big { font-family:'Oswald',sans-serif; font-weight:700; text-transform:uppercase; color:#fff; font-size:26px; letter-spacing:-0.5px; }
+#printDoc .pk-footer .big .accent { color:var(--red); }
+#printDoc .pk-footer p { color:rgba(255,255,255,0.55); font-size:12px; margin-top:8px; }
 </style>
 </head>
 <body>
@@ -144,6 +195,7 @@ header.top p { color:var(--lgray); font-size:14.5px; max-width:560px; margin:0 a
         <button class="btn btn-primary" id="btnDownload">Download This Image</button>
         <button class="btn btn-ghost" id="btnDownloadAll">Download All 4</button>
       </div>
+      <button class="btn btn-primary btn-pdf" id="btnPrintPdf">Download Full PDF (Speaker Kit)</button>
       <div class="note">Square &amp; Story are sized for Instagram/Facebook/LinkedIn feed and stories. Banner fits LinkedIn/email headers. Group Highlight is inspired by the full-speaker-lineup poster, with your photo front and center.</div>
     </div>
   </div>
@@ -215,6 +267,8 @@ header.top p { color:var(--lgray); font-size:14.5px; max-width:560px; margin:0 a
     </div>
   </div>
 </div>
+
+<div id="printDoc" aria-hidden="true"></div>
 
 <div class="toast" id="toast">Copied!</div>
 
@@ -716,6 +770,105 @@ bandImg.onload = render;
 logoImg.onload = render;
 render();
 updateCopy();
+
+/* ===== Full-kit PDF ===== */
+function generateAllGraphics(){
+  const prevType = currentType;
+  const types = [
+    ['square','Square Post'], ['story','Story'],
+    ['landscape','Banner'], ['group','Group Highlight']
+  ];
+  const out = [];
+  for (const [t, label] of types){
+    currentType = t;
+    render();
+    out.push({ src: canvas.toDataURL('image/png'), label });
+  }
+  currentType = prevType;
+  render();
+  return out;
+}
+
+function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function buildPrintDoc(){
+  const data = getData();
+  const name = data.name, role = data.role, session = data.session;
+  updateCopy();
+  const graphics = generateAllGraphics();
+  const photo = uploadedImg ? uploadedImg.src : '';
+
+  const videoScript =
+`Hey, it's ${name}. This September, I'm speaking at the Badass Business Summit in Dallas — three days, a room full of business owners who are done playing it safe. My session is on ${session}, and I'm handing you [the one framework / system you'll teach] you can use the second you walk out of the room.
+
+Prices go up again September 1st, so grab your seat now — link's below. Come find me in Dallas.`;
+
+  const copies = [
+    ['LinkedIn / Facebook Post', document.getElementById('copyLinkedIn').value],
+    ['Instagram Caption',        document.getElementById('copyInstagram').value],
+    ['X / Twitter Post',         document.getElementById('copyX').value],
+    ['Email / Newsletter Blurb', document.getElementById('copyEmail').value],
+    ['Email Signature Line',     document.getElementById('copySig').value],
+    ['30-Second Video Script',   videoScript],
+  ];
+
+  const preparedFor = `
+    <div class="pk-preparedfor">
+      ${photo ? `<img src="${photo}" alt="">` : ''}
+      <div>
+        <div class="lbl">Prepared for</div>
+        <div class="nm">${esc(name)}</div>
+        <div class="rl">${esc(role)}${session ? ' &middot; ' + esc(session) : ''}</div>
+      </div>
+    </div>`;
+
+  const steps = `
+    <div class="pk-steps">
+      <div class="pk-step"><div class="num">01</div><h3>Grab the Graphics</h3><p>Save the images below — sized for every platform, no editing needed.</p></div>
+      <div class="pk-step"><div class="num">02</div><h3>Paste the Copy</h3><p>Copy any post, publish it. LinkedIn, Instagram, X, email — wherever the audience is.</p></div>
+      <div class="pk-step"><div class="num">03</div><h3>Tag &amp; Send</h3><p>Use #BABS2026 so we can find the post and re-share it.</p></div>
+    </div>`;
+
+  const graphicsHtml = graphics.map(g =>
+    `<div class="pk-graphic"><img src="${g.src}" alt=""><div class="cap">${esc(g.label)}</div></div>`
+  ).join('');
+
+  const copiesHtml = copies.map(([h, body]) =>
+    `<div class="pk-copy"><h3>${esc(h)}</h3><pre>${esc(body)}</pre></div>`
+  ).join('');
+
+  const essentials = `
+    <div class="pk-ess">
+      <div class="cell"><div class="k">Dates</div><div class="v">September 16–18, 2026</div><div class="n">Three days</div></div>
+      <div class="cell"><div class="k">Location</div><div class="v">Dallas, TX</div></div>
+      <div class="cell"><div class="k">Tickets</div><div class="v">GA $897 · VIP $1,397</div><div class="n">Prices rise again September 1</div></div>
+      <div class="cell"><div class="k">Official Hashtag</div><div class="v">#BABS2026</div></div>
+      <div class="cell"><div class="k">Website</div><div class="v">badassbusinesssummit.com</div></div>
+      <div class="cell"><div class="k">Tickets Link</div><div class="v" style="font-size:12.5px; word-break:break-all;">go.badassbusinesssummit.com/order-form</div></div>
+    </div>`;
+
+  document.getElementById('printDoc').innerHTML = `
+    <div class="pk-wrap">
+      <div class="pk-hero">
+        <div class="pk-kicker"><span class="ln"></span> For Our 2026 Speakers <span class="ln"></span></div>
+        <h1>Speaker <span class="accent">Promo Kit</span></h1>
+        <p>Everything needed to tell an audience you're speaking at the Badass Business Summit — done for you, ready to post today.</p>
+        <div class="meta">September 16–18, 2026 &middot; Dallas, TX</div>
+        ${preparedFor}
+      </div>
+      <div class="pk-section"><h2>How It <span class="accent">Works</span></h2><div class="pk-sub">Three steps, about five minutes.</div>${steps}</div>
+      <div class="pk-section"><h2>Your <span class="accent">Graphics</span></h2><div class="pk-sub">Save these and attach them to the matching post — no editing needed.</div><div class="pk-graphics">${graphicsHtml}</div></div>
+      <div class="pk-section"><h2>Swipe <span class="accent">Copy</span></h2><div class="pk-sub">Personalized and paste-ready. Edit freely before posting.</div>${copiesHtml}</div>
+      <div class="pk-section"><h2>Event <span class="accent">Essentials</span></h2>${essentials}</div>
+      <div class="pk-footer"><div class="big">Champions Don't <span class="accent">Play Safe</span></div><p>Badass Business Summit &middot; Real Business. Real People. Real Results.</p></div>
+    </div>`;
+}
+
+document.getElementById('btnPrintPdf').addEventListener('click', () => {
+  buildPrintDoc();
+  document.title = `BABS 2026 Speaker Kit — ${getData().name}`;
+  setTimeout(() => window.print(), 120);
+});
 </script>
 </body>
 </html>
