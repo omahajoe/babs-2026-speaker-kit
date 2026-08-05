@@ -229,6 +229,11 @@ header.top p { color:var(--lgray); font-size:14.5px; max-width:560px; margin:0 a
         <textarea id="copyEmail" style="min-height:150px;" readonly></textarea>
         <button class="btn btn-ghost copy-btn" data-target="copyEmail">Copy</button>
       </div>
+      <div class="copy-card wide">
+        <h3>30-Second Video Script</h3>
+        <textarea id="copyVideo" style="min-height:130px;" readonly></textarea>
+        <button class="btn btn-ghost copy-btn" data-target="copyVideo">Copy</button>
+      </div>
     </div>
   </div>
 
@@ -748,6 +753,11 @@ Prices go up again Sept 1st — grab your seat before then. Link in bio.
 I'll be speaking at the Badass Business Summit, September 16–18 in Dallas, TX, where I'm leading a session on ${session}. It's three days built around one idea: get seen, build the right relationships, and stay consistent long enough for it to work.
 
 If you're a business owner who's done playing it safe, I'd love to see you in the room. Prices go up again September 1st, so the earlier you grab a seat, the better the price: ${TICKET_URL}`;
+
+  document.getElementById('copyVideo').value =
+`Hey, it's ${name}. This September, I'm speaking at the Badass Business Summit in Dallas — three days, a room full of business owners who are done playing it safe. My session is on ${session}, and I'm handing you [the one framework / system you'll teach] you can use the second you walk out of the room.
+
+Prices go up again September 1st, so grab your seat now — link's below. Come find me in Dallas.`;
 }
 
 document.querySelectorAll('.copy-btn').forEach(btn => {
@@ -798,18 +808,13 @@ function buildPrintDoc(){
   const graphics = generateAllGraphics();
   const photo = uploadedImg ? uploadedImg.src : '';
 
-  const videoScript =
-`Hey, it's ${name}. This September, I'm speaking at the Badass Business Summit in Dallas — three days, a room full of business owners who are done playing it safe. My session is on ${session}, and I'm handing you [the one framework / system you'll teach] you can use the second you walk out of the room.
-
-Prices go up again September 1st, so grab your seat now — link's below. Come find me in Dallas.`;
-
   const copies = [
     ['LinkedIn / Facebook Post', document.getElementById('copyLinkedIn').value],
     ['Instagram Caption',        document.getElementById('copyInstagram').value],
     ['X / Twitter Post',         document.getElementById('copyX').value],
     ['Email / Newsletter Blurb', document.getElementById('copyEmail').value],
     ['Email Signature Line',     document.getElementById('copySig').value],
-    ['30-Second Video Script',   videoScript],
+    ['30-Second Video Script',   document.getElementById('copyVideo').value],
   ];
 
   const preparedFor = `
